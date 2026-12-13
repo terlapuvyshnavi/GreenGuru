@@ -19,6 +19,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 
+// Render backend URL
 const API_BASE_URL = 'https://greenguru-5m4l.onrender.com';
 
 export default function App() {
@@ -61,6 +62,7 @@ export default function App() {
 
       setLatestDiagnosis(result.data);
 
+      // Add to conversation history
       const userMsg: ChatMessage = {
         id: Date.now().toString(),
         role: 'user',
@@ -134,6 +136,7 @@ export default function App() {
 
       setChatHistory((prev) => [...prev, botMsg]);
 
+      // Update current view if response includes remedies
       if (resData.data.remedies && resData.data.remedies.length > 0) {
         setLatestDiagnosis(resData.data);
       }
@@ -153,6 +156,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f7faf7] text-emerald-950 flex flex-col font-sans selection:bg-lime-200 selection:text-emerald-950">
+
       {/* Top Header */}
       <Header
         currentLanguage={currentLanguage}
@@ -167,6 +171,7 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
         {/* Error notification */}
         {error && (
           <div className="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 flex items-start gap-3 text-sm shadow-sm">
@@ -189,6 +194,7 @@ export default function App() {
           <RemedyPharmacy language={currentLanguage} />
         ) : (
           <div className="space-y-8">
+
             {/* Consultation Intake Form */}
             <Diagnostician
               language={currentLanguage}
@@ -199,7 +205,7 @@ export default function App() {
               onSendMessage={handleSendMessage}
             />
 
-            {/* Display Active Diagnosis Results if available */}
+            {/* Display Active Diagnosis Results */}
             {latestDiagnosis && (
               <DiagnosisResult
                 diagnosis={latestDiagnosis}
@@ -210,9 +216,10 @@ export default function App() {
               />
             )}
 
-            {/* Welcome Organic Guide cards if no diagnosis yet */}
+            {/* Welcome cards */}
             {!latestDiagnosis && !isLoading && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4">
+
                 <div className="p-6 rounded-3xl bg-white border border-emerald-100 shadow-sm flex flex-col justify-between">
                   <div>
                     <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4">
@@ -263,6 +270,7 @@ export default function App() {
                     Scientific & hygienic standards
                   </div>
                 </div>
+
               </div>
             )}
           </div>
@@ -325,6 +333,7 @@ export default function App() {
         isOpen={isPromptOpen}
         onClose={() => setIsPromptOpen(false)}
       />
+
     </div>
   );
 }
