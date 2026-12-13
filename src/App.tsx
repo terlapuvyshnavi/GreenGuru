@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Diagnostician } from './components/Diagnostician';
@@ -18,6 +19,8 @@ import {
   HelpCircle,
 } from 'lucide-react';
 
+const API_BASE_URL = 'https://greenguru-5m4l.onrender.com';
+
 export default function App() {
   const [currentLanguage, setCurrentLanguage] = useState<Language>('en');
   const [activeTab, setActiveTab] = useState<'diagnose' | 'library'>('diagnose');
@@ -31,13 +34,13 @@ export default function App() {
   const [isSafetyOpen, setIsSafetyOpen] = useState(false);
   const [isPromptOpen, setIsPromptOpen] = useState(false);
 
-  // Diagnose plant problem via API
+  // Diagnose plant problem via Render API
   const handleDiagnose = async (prompt: string, imageBase64?: string, mimeType?: string) => {
     setIsLoading(true);
     setError(null);
 
     try {
-      const response = await fetch('/api/diagnose', {
+      const response = await fetch(`${API_BASE_URL}/api/diagnose`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -58,7 +61,6 @@ export default function App() {
 
       setLatestDiagnosis(result.data);
 
-      // Add to conversation history
       const userMsg: ChatMessage = {
         id: Date.now().toString(),
         role: 'user',
@@ -107,7 +109,7 @@ export default function App() {
         content: m.content,
       }));
 
-      const res = await fetch('/api/chat', {
+      const res = await fetch(`${API_BASE_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -117,6 +119,7 @@ export default function App() {
       });
 
       const resData = await res.json();
+
       if (!res.ok || !resData.success) {
         throw new Error(resData.error || 'Failed to send message.');
       }
@@ -131,7 +134,6 @@ export default function App() {
 
       setChatHistory((prev) => [...prev, botMsg]);
 
-      // If response includes updated remedies or diagnosis, update current view
       if (resData.data.remedies && resData.data.remedies.length > 0) {
         setLatestDiagnosis(resData.data);
       }
