@@ -32,7 +32,7 @@ app.use((req: Request, res: Response, next) => {
 app.use(express.json({ limit: '25mb' }));
 
 // Initialize GoogleGenAI server-side with User-Agent header
-const apiKey = process.env.Key Gemini_API_Key|| '';
+const apiKey = process.env.Gemini_API_Key|| '';
 const ai = new GoogleGenAI({
   apiKey: apiKey,
   httpOptions: {
